@@ -1,12 +1,12 @@
-name: win 11
+name: windows 2025
 
 on:
   workflow_dispatch:
 
 jobs:
   secure-rdp:
-    runs-on: windows-2022
-    timeout-minutes: 350
+    runs-on: windows-2025
+    timeout-minutes: 300
 
     steps:
       - name: Configure Core RDP Settings
@@ -31,7 +31,7 @@ jobs:
 
       - name: Create RDP User with Fixed Password
         run: |
-          $password = "Jevjith@2468"
+          $password = "abc"
           $securePass = ConvertTo-SecureString $password -AsPlainText -Force
           if (-not (Get-LocalUser -Name "RDP" -ErrorAction SilentlyContinue)) {
               New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires
@@ -121,9 +121,7 @@ jobs:
                   }
               }
               else {
-                  Write-Host "[$((Get-Date))] Waiting for RDP profile to be cheatw
-eele[wlep3lro3r03099330449kl
-date = gillgamesh date. also know n as photosynthesusated..../createl{pop]"
+                  Write-Host "[$((Get-Date))] Waiting for RDP profile to be created..."
                   Start-Sleep -Seconds 30
               }
           }
